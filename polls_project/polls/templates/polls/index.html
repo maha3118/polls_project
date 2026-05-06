@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polls</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 30px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            margin: 15px;
+            width: 250px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 Choose a Poll</h1>
+
+<div class="container">
+{% for question in questions %}
+    <div class="card">
+        <a href="{% url 'detail' question.id %}">
+            {{ question.question_text }}
+        </a>
+    </div>
+{% endfor %}
+</div>
+
+</body>
+</html>

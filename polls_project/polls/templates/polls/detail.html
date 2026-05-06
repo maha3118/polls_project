@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            color: white;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            color: black;
+            padding: 25px;
+            margin: 80px auto;
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+        }
+        button {
+            background: #43cea2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2bbf91;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>{{ question.question_text }}</h2>
+
+    <form action="{% url 'vote' question.id %}" method="post">
+        {% csrf_token %}
+
+        {% for choice in question.choice_set.all %}
+            <input type="radio" name="choice" value="{{ choice.id }}">
+            {{ choice.choice_text }} <br><br>
+        {% endfor %}
+
+        <button type="submit">Vote</button>
+    </form>
+</div>
+
+</body>
+</html>
